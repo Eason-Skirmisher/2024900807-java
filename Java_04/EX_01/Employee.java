@@ -8,7 +8,7 @@ public class Employee {
 
     @Override 
     public String toString() {
-        return name + ": " + pay() + "CNY";  
+        return getName() + ": " + pay() + " CNY";
     }
 
     public String getName() {
