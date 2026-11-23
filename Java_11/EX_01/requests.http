@@ -1,0 +1,11 @@
+### One product
+GET https://dummyjson.com/products/1
+
+### Missing product
+GET https://dummyjson.com/products/9999
+
+### Add a product
+POST https://dummyjson.com/products/add
+Content-Type: application/json
+
+{"title": "Taro Milk Tea", "price": 17}
