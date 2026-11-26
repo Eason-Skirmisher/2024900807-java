@@ -1,0 +1,26 @@
+### 1 · create Chen Jie · 201
+POST http://localhost:8080/customers
+Content-Type: application/json
+
+{"name": "Chen Jie", "type": "STUDENT"}
+
+### 2 · empty name · 400
+POST http://localhost:8080/customers
+Content-Type: application/json
+
+{"name": "", "type": "REGULAR"}
+
+### 3 · replace customer 1 · 200
+PUT http://localhost:8080/customers/1
+Content-Type: application/json
+
+{"name": "Li Wei", "type": "REGULAR"}
+
+### 4 · delete customer 2 · 204
+DELETE http://localhost:8080/customers/2
+
+### 5 · delete customer 2 again · 404
+DELETE http://localhost:8080/customers/2
+
+### 6 · all customers · 200
+GET http://localhost:8080/customers
