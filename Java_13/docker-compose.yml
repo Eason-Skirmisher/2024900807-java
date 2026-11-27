@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bubbletea-db
+    environment:
+      POSTGRES_DB: bubbletea
+      POSTGRES_USER: bubble
+      POSTGRES_PASSWORD: bubble
+    ports:
+      - "5432:5432"
+    volumes:
+      - bubbletea-dev-data:/var/lib/postgresql/data
+
+volumes:
+  bubbletea-dev-data:
