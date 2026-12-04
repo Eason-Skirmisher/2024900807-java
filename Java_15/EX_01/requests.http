@@ -1,0 +1,26 @@
+### the menu still works
+GET http://localhost:8080/api/drinks/D03
+
+### add a customer
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name":"Li Wei","type":"STUDENT"}
+
+### order for customer 1
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId":1}
+
+### an empty name is refused
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name":"","type":"STUDENT"}
+
+### an order without a customer is refused
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{}
