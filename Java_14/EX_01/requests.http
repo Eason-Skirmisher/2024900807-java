@@ -1,0 +1,11 @@
+### 1 - one drink - 200
+GET http://localhost:8080/api/drinks/D03
+
+### 2 - unknown drink - 404
+GET http://localhost:8080/api/drinks/D99
+
+### 3 - create Li Wei - 201
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name": "Li Wei", "type": "STUDENT"}

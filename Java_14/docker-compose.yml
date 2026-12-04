@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bubbletea-db
+    environment:
+      POSTGRES_DB: bubbletea
+      POSTGRES_USER: bubble
+      POSTGRES_PASSWORD: bubble
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - bubbletea-data:/var/lib/postgresql/data
+
+  metabase:
+    image: metabase/metabase:v0.50.29
+    container_name: bubbletea-metabase
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./metabase-data:/metabase-data
+    depends_on:
+      - db
+
+volumes:
+  bubbletea-data:
