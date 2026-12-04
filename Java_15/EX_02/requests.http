@@ -1,0 +1,41 @@
+### customer 99 does not exist
+GET http://localhost:8080/api/customers/99
+
+### empty name
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name":"","type":"STUDENT"}
+
+### create Li Wei
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name":"Li Wei","type":"STUDENT"}
+
+### order for a missing customer
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId":99}
+
+### order for Li Wei
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId":1}
+
+### pay an order that does not exist
+POST http://localhost:8080/api/orders/99/pay
+
+### pay order 1
+POST http://localhost:8080/api/orders/1/pay
+
+### pay it again
+POST http://localhost:8080/api/orders/1/pay
+
+### a type that does not exist
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name":"Test","type":"TEACHER"}
