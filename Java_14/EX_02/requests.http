@@ -1,0 +1,29 @@
+### 1 - create Li Wei - 201
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name": "Li Wei", "type": "STUDENT"}
+
+### 2 - create an order - 201
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId": 1}
+
+### 3 - unknown customer - 400
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId": 99}
+
+### 4 - one order - 200
+GET http://localhost:8080/api/orders/1
+
+### 5 - unknown order - 404
+GET http://localhost:8080/api/orders/99
+
+### 6 - orders with NEW - 200
+GET http://localhost:8080/api/orders?status=NEW
+
+### 7 - orders with PAID - 200
+GET http://localhost:8080/api/orders?status=PAID
