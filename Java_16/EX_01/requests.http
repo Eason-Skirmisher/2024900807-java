@@ -1,0 +1,23 @@
+### GET the menu · 200
+GET http://localhost:8080/api/drinks
+
+### GET one drink · 200, priceLFen 2200
+GET http://localhost:8080/api/drinks/D03
+
+### create Li Wei · 201, id 1
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name":"Li Wei","type":"STUDENT"}
+
+### order for Li Wei · 201, order 1
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId":1}
+
+### pay order 1 · 200 PAID
+POST http://localhost:8080/api/orders/1/pay
+
+### pay it again · 400 INVALID_STATE
+POST http://localhost:8080/api/orders/1/pay
