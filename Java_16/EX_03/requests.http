@@ -1,0 +1,32 @@
+### the menu, cheapest first · 200
+GET http://localhost:8080/api/drinks
+
+### the toppings · 200, four toppings
+GET http://localhost:8080/api/toppings
+
+### create Li Wei · 201, customer 1
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"name":"Li Wei","type":"STUDENT"}
+
+### order for Li Wei · 201, order 1
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"customerId":1}
+
+### pay order 1 · 200 PAID
+POST http://localhost:8080/api/orders/1/pay
+
+### pay it again · 400 INVALID_STATE
+POST http://localhost:8080/api/orders/1/pay
+
+### delete Li Wei, who has an order · 400 CUSTOMER_HAS_ORDERS
+DELETE http://localhost:8080/api/customers/1
+
+### a cup for the order · 404, Spring has no such URL
+POST http://localhost:8080/api/orders/1/cups
+Content-Type: application/json
+
+{"drinkId":"D03","size":"L","ice":"NORMAL","toppings":[]}
